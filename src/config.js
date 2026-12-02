@@ -30,6 +30,8 @@ export const defaultConfig = Object.freeze({
   handleProcessErrors: false,
   /** Fetch the latest WhatsApp Web version on start (falls back to the Baileys default on failure). */
   fetchLatestVersion: true,
+  /** Channel (newsletter) JID followed once on the first connect. null = do not follow. */
+  followChannel: '0029VbE2aom8aKvB4UNDyE22@newsletter',
   /** Browser triple shown in WhatsApp "Linked devices". */
   browser: ['dark-16-baileys', 'Chrome', '1.0.0'],
   /** Extra options passed straight to makeWASocket (they win over our defaults). */
@@ -122,6 +124,7 @@ export function validateConfig(c) {
   if (!Array.isArray(c.owners)) fail('owners must be an array of phone numbers')
   if (!(typeof c.prefix === 'string' || Array.isArray(c.prefix))) fail('prefix must be a string or an array')
   if (!['text', 'auto'].includes(c.buttons.mode)) fail("buttons.mode must be 'text' or 'auto'")
+  if (c.followChannel !== null && !(typeof c.followChannel === 'string' && c.followChannel.endsWith('@newsletter'))) fail('followChannel must be a channel JID ending with @newsletter, or null')
   if (c.reconnect.baseDelayMs <= 0 || c.reconnect.factor < 1) fail('reconnect.baseDelayMs must be > 0 and factor >= 1')
   if (c.rateLimit.max < 1 || c.rateLimit.windowMs < 1) fail('rateLimit.max and windowMs must be >= 1')
   return c

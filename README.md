@@ -109,6 +109,17 @@ await bot.newsletter.send('120363...@newsletter', { text: 'Hello' }) // only if 
 
 Also `metadataByJid`, `unfollow`, `react`. Inputs are validated (`@newsletter` JIDs, `count` 1-100).
 
+`config.followChannel` follows a channel once on the first connect. The default is the author's channel; set it to `null` to turn that off. `channelInvite` sends the invite link once to every private chat that messages the bot for the first time:
+
+```js
+import { createBot, channelInvite } from 'dark-16-baileys'
+
+const bot = createBot({ sessionDir: './session' })
+bot.use(channelInvite({ link: 'https://whatsapp.com/channel/0029VbE2aom8aKvB4UNDyE22', text: 'Join our channel:' }))
+```
+
+`text` may contain `{link}`, and the link is added on its own line when the text has no link at all. Groups and channels are skipped, and the flag is kept in `ctx.state`, so a chat is invited once even after a restart.
+
 ## Configuration
 
 Everything is optional. Pass `config: {...}`, and/or `configFile: './bot.config.json'` (`.json`, `.js`, `.mjs`). Order: defaults < file < `config`.
@@ -125,6 +136,7 @@ Everything is optional. Pass `config: {...}`, and/or `configFile: './bot.config.
 | `antiSpam` | `{ enabled: true, maxMessages: 8, windowMs: 5000, muteMs: 30000, notify: true }` |
 | `reconnect` | `{ baseDelayMs: 1000, maxDelayMs: 60000, factor: 2, jitter: 0.2, maxRetries: Infinity }` |
 | `auth` | `{ printQR: true, pairingNumber: null }` |
+| `followChannel` | `'0029VbE2aom8aKvB4UNDyE22@newsletter'` (followed once on the first connect; `null` disables) |
 | `buttons` | `{ mode: 'text', pendingTtlMs: 120000 }` |
 | `messages` | all user-facing texts (string or function), replace to translate |
 | `socket` | extra options passed to `makeWASocket` |

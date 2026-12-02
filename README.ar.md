@@ -104,11 +104,22 @@ await bot.newsletter.fetchMessages('120363...@newsletter', { count: 20 })
 await bot.newsletter.send('120363...@newsletter', { text: 'مرحبا' }) // فقط لقناتك
 ```
 
+`config.followChannel` يتابع قناة واحدة مرة واحدة عند أول اتصال. الافتراضي قناة المؤلف، واجعلها `null` لإيقاف ذلك. و`channelInvite` يرسل رابط الانضمام مرة واحدة لكل محادثة خاصة تراسل البوت أول مرة:
+
+```js
+import { createBot, channelInvite } from 'dark-16-baileys'
+
+const bot = createBot({ sessionDir: './session' })
+bot.use(channelInvite({ link: 'https://whatsapp.com/channel/0029VbE2aom8aKvB4UNDyE22', text: 'انضم إلى قناتنا:' }))
+```
+
+يمكن أن يحتوي `text` على `{link}`، وإن لم يحتوِ رابطًا يُضاف الرابط في سطر منفصل. تُتجاهل المجموعات والقنوات، وتُحفظ العلامة في `ctx.state` فلا تتكرر الدعوة بعد إعادة التشغيل.
+
 ## الإعدادات
 
 كلها اختيارية. مرّر `config: {...}` و/أو `configFile: './bot.config.json'`. الأولوية: الافتراضي < الملف < `config`.
 
-المفاتيح الأهم: `prefix`, `owners`, `commandsDir`, `hotReload`, `footer`, `defaultCooldown`, `rateLimit`, `antiSpam`, `reconnect`, `auth`, `buttons`, `messages` (كل النصوص قابلة للترجمة), `onError`. القائمة الكاملة بالقيم الافتراضية في جدول [README.md](./README.md) وفي `types/index.d.ts`.
+المفاتيح الأهم: `prefix`, `owners`, `commandsDir`, `hotReload`, `footer`, `defaultCooldown`, `rateLimit`, `antiSpam`, `reconnect`, `auth`, `buttons`, `followChannel`, `messages` (كل النصوص قابلة للترجمة), `onError`. القائمة الكاملة بالقيم الافتراضية في جدول [README.md](./README.md) وفي `types/index.d.ts`.
 
 ## سلوك الاتصال
 

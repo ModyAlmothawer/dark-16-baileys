@@ -66,3 +66,31 @@ export function createNewsletterHelpers(getSock) {
     react: (jid, serverId, emoji) => sock().newsletterReactMessage(needJid(jid), String(serverId), emoji)
   }
 }
+
+/** Per-chat state key used by channelInvite so a chat is invited only once. */
+export const CHANNEL_INVITE_KEY = 'channelInviteSent'
+
+/**
+ * Middleware: send the channel invite link once to each private chat that messages the bot.
+ * `link` is a channel link or the bare invite code. `text` is the message body; `{link}` in it
+ * is replaced with the invite link, and the link is added on its own line when it is missing.
+ * Failures are logged at warn and never stop the message pipeline.
+ * @param {{link: string, text?: string}} options
+ */
+export function channelInvite({ link, text } = {}) {
+  const url = `https://whatsapp.com/channel/${parseChannelInvite(link)}`
+  const body = (typeof text === 'string' && text.trim() ? text : 'Join our channel: {link}').replaceAll('{link}', url)
+  return async function channelInviteMiddleware(ctx, next) {
+    const jid = ctx?.jid
+    const eligible = jid && !ctx.isGroup && jid !== 'status@broadcast' && !isNewsletterJid(jid)
+    if (eligible && !ctx.state?.get(CHANNEL_INVITE_KEY)) {
+      try {
+        await ctx.reply(body.includes(url) ? body : `${body}\n${url}`)
+        ctx.state.set(CHANNEL_INVITE_KEY, Date.now())
+      } catch (err) {
+        ctx.bot?.logger?.warn?.(`channelInvite: could not send to ${jid}: ${err?.message ?? err}`)
+      }
+    }
+    return next()
+  }
+}

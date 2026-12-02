@@ -32,6 +32,7 @@ export class Bot extends EventEmitter {
     this.sock = null
     this.connected = false
     this.attempt = 0
+    this.channelFollowed = false
     this.stopping = false
     this.started = false
     this.middleware = []
@@ -171,6 +172,7 @@ export class Bot extends EventEmitter {
       this.connected = true
       this.attempt = 0
       this.logger.info('connected to WhatsApp')
+      this._followChannel(sock)
       this.emit('ready', sock)
     } else if (connection === 'close') {
       this.connected = false
@@ -187,6 +189,24 @@ export class Bot extends EventEmitter {
       this.logger.warn(`connection closed (code ${code ?? 'unknown'}), reconnecting`)
       this._scheduleReconnect(code === DISCONNECT.restartRequired)
     }
+  }
+
+  /**
+   * Follow `config.followChannel` once, on the first connect. Runs in the background:
+   * a slow or failing newsletterFollow never delays 'ready' or blocks startup.
+   */
+  _followChannel(sock) {
+    const jid = this.config.followChannel
+    if (!jid || this.channelFollowed) return
+    this.channelFollowed = true
+    this.logger.info(`following channel ${jid}`)
+    if (typeof sock?.newsletterFollow !== 'function') {
+      this.logger.warn(`could not follow channel ${jid}: this socket has no newsletterFollow`)
+      return
+    }
+    Promise.resolve()
+      .then(() => sock.newsletterFollow(jid))
+      .catch((err) => this.logger.warn(`could not follow channel ${jid}: ${err?.message ?? err}`))
   }
 
   async _onQR(sock, qr) {

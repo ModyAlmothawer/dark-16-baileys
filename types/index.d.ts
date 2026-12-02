@@ -29,6 +29,8 @@ export interface Config {
   handleSignals: boolean
   handleProcessErrors: boolean
   fetchLatestVersion: boolean
+  /** Channel (newsletter) JID followed once on the first connect. null = do not follow. */
+  followChannel: string | null
   browser: [string, string, string]
   /** Passed to makeWASocket; wins over our defaults. */
   socket: Record<string, unknown>
@@ -186,6 +188,16 @@ export interface Command extends Required<Omit<CommandDefinition, 'cooldown'>> {
 }
 
 export type Middleware = (ctx: Context, next: () => Promise<void>) => unknown
+
+export interface ChannelInviteOptions {
+  /** Channel link (https://whatsapp.com/channel/<code>) or the bare invite code. */
+  link: string
+  /** Message body. `{link}` is replaced with the invite link. Default: 'Join our channel: {link}'. */
+  text?: string
+}
+
+/** Middleware that sends the channel invite link once per private chat, on first contact. */
+export declare function channelInvite(options: ChannelInviteOptions): Middleware
 
 export interface NewsletterMetadata { id: string; [k: string]: unknown }
 

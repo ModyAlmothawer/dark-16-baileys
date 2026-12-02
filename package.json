@@ -1,8 +1,17 @@
 {
   "name": "dark-16-baileys",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Build a WhatsApp bot in minutes on top of Baileys: plugins, middleware, rate limits, buttons with fallback, channel helpers.",
-  "keywords": ["whatsapp", "bot", "baileys", "whatsapp-bot", "plugin", "framework", "newsletter", "channel"],
+  "keywords": [
+    "whatsapp",
+    "bot",
+    "baileys",
+    "whatsapp-bot",
+    "plugin",
+    "framework",
+    "newsletter",
+    "channel"
+  ],
   "license": "MIT",
   "author": "HAMO Dark",
   "type": "module",
