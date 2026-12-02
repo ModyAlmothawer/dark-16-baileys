@@ -1,0 +1,51 @@
+{
+  "name": "dark-16-baileys",
+  "version": "0.1.0",
+  "description": "Build a WhatsApp bot in minutes on top of Baileys: plugins, middleware, rate limits, buttons with fallback, channel helpers.",
+  "keywords": ["whatsapp", "bot", "baileys", "whatsapp-bot", "plugin", "framework", "newsletter", "channel"],
+  "license": "MIT",
+  "author": "HAMO Dark",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "types",
+    "README.md",
+    "README.ar.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "example": "node examples/basic/index.js",
+    "prepublishOnly": "npm test && npm run typecheck"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "6.7.24",
+    "qrcode-terminal": "^0.12.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.5.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ModyAlmothawer/dark-16-baileys.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ModyAlmothawer/dark-16-baileys/issues"
+  },
+  "homepage": "https://github.com/ModyAlmothawer/dark-16-baileys#readme"
+}
